@@ -28,9 +28,7 @@ verification records for the work actually completed.
 
 ## Progress
 
-**Status:** The project scope is defined, but the build log currently
-contains no completed entries. The scope above describes intended work;
-completion is not established by this README.
+**Status:** Baseline inspection observations were recorded on 6 December 2026 from supplied screenshots. See the [dated evidence](evidence/2026-12-06/setup-baseline/README.md). No configuration changes or effective-access tests were performed. The eight-sprint scope above remains intended work; implementation completion is not established.
 
 
 Build log lives in `deliverables/build-log.md` — every change with its date,
