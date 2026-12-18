@@ -1,0 +1,24 @@
+┌─────────────────────────────────┬─────────────────────────────────┐
+│ NAME                            │ PARENTROLE.NAME                 │
+├─────────────────────────────────┼─────────────────────────────────┤
+│ CEO                             │                                 │
+│ CFO                             │ CEO                             │
+│ COO                             │ CEO                             │
+│ SVP, Customer Service & Support │ CEO                             │
+│ SVP, Human Resources            │ CEO                             │
+│ SVP, Sales & Marketing          │ CEO                             │
+│ Channel Sales Team              │ Director, Channel Sales         │
+│ Eastern Sales Team              │ Director, Direct Sales          │
+│ Western Sales Team              │ Director, Direct Sales          │
+│ Customer Support, International │ SVP, Customer Service & Support │
+│ Customer Support, North America │ SVP, Customer Service & Support │
+│ Installation & Repair Services  │ SVP, Customer Service & Support │
+│ VP, International Sales         │ SVP, Sales & Marketing          │
+│ VP, Marketing                   │ SVP, Sales & Marketing          │
+│ VP, North American Sales        │ SVP, Sales & Marketing          │
+│ Marketing Team                  │ VP, Marketing                   │
+│ Director, Channel Sales         │ VP, North American Sales        │
+│ Director, Direct Sales          │ VP, North American Sales        │
+└─────────────────────────────────┴─────────────────────────────────┘
+
+[1mTotal number of records retrieved: 18.[22m

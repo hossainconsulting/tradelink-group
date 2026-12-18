@@ -1,0 +1,9 @@
+┌──────┬──────────────────────────────────┬──────────────────────────────────┬──────────┬───┐
+│ ROLE │ PROFILE                          │ LICENCE                          │ ISACTIVE │ N │
+├──────┼──────────────────────────────────┼──────────────────────────────────┼──────────┼───┤
+│ [1mnull[22m │ Analytics Cloud Integration User │ Analytics Cloud Integration User │ true     │ 1 │
+│ [1mnull[22m │ Analytics Cloud Security User    │ Analytics Cloud Integration User │ true     │ 1 │
+│ [1mnull[22m │ System Administrator             │ Salesforce                       │ true     │ 2 │
+└──────┴──────────────────────────────────┴──────────────────────────────────┴──────────┴───┘
+
+[1mTotal number of records retrieved: 3.[22m
