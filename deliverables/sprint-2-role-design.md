@@ -1,6 +1,6 @@
 # Sprint 2: role hierarchy design (draft v0.2)
 
-Status: Draft v0.2, 18/12/2026. Decision 2 made (brands kept separate). Not approved for build. Nothing in the org has changed.
+Status: Draft v0.2, 18/12/2026. Decisions 1 and 2 made (brand names; brands kept separate). Not approved for build. Nothing in the org has changed.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -9,7 +9,7 @@ Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md),
 - Sharing defaults are wide open: Account, Opportunity and Case are Public Read/Write. While that stays, the role tree changes forecasting and reporting, not who can see records.
 
 ## Assumptions (to confirm)
-- A1. The three brands are run as separate businesses with their own sales and service teams. Names are placeholders: Brand A, Brand B, Brand C.
+- A1. The three brands are run as separate businesses with their own sales and service teams. Names are placeholders: Harbourline, Voltway, Southerly Air.
 - A2. One shared contact centre answers calls for all three brands.
 - A3. Finance and operations are group functions.
 - A4. Franchisee staff are not internal users in this sprint. If they need access later, that is an Experience Cloud partner design, not more internal roles.
@@ -23,13 +23,13 @@ Group CEO
 │   ├── Contact Centre Manager
 │   │   └── Contact Centre Agent
 │   └── Franchise Network Manager
-├── Brand A General Manager
-│   ├── Brand A Sales Manager
-│   │   └── Brand A Sales Rep
-│   └── Brand A Service Manager
-│       └── Brand A Field Service
-├── Brand B General Manager   (same four roles as Brand A)
-└── Brand C General Manager   (same four roles as Brand A)
+├── Harbourline General Manager
+│   ├── Harbourline Sales Manager
+│   │   └── Harbourline Sales Rep
+│   └── Harbourline Service Manager
+│       └── Harbourline Field Service
+├── Voltway General Manager   (same four roles as Harbourline)
+└── Southerly Air General Manager   (same four roles as Harbourline)
 ~~~
 
 Why this shape:
@@ -39,8 +39,8 @@ Why this shape:
 - Four levels only. Each extra level adds sharing recalculation cost and makes access harder to reason about.
 
 ## Decisions needed before any build
-1. Brand names, to replace Brand A/B/C.
-2. Brand separation: should Brand A staff be blocked from Brand B customers? If yes, Account, Opportunity and Case defaults move from Public Read/Write to Private, plus sharing rules. That is the larger half of the security reset and needs its own access tests.
+1. Brand names, to replace Harbourline/B/C.
+2. Brand separation: should Harbourline staff be blocked from Voltway customers? If yes, Account, Opportunity and Case defaults move from Public Read/Write to Private, plus sharing rules. That is the larger half of the security reset and needs its own access tests.
 3. Contact centre access: read only, or read/write on Cases across all brands?
 4. The 18 sample roles: delete them (none are in use), or keep them until the new tree is tested?
 5. Franchisee access: confirm it stays out of Sprint 2.
@@ -72,7 +72,7 @@ Staff in one brand must not see another brand's customers, pipeline or cases.
 How access comes back:
 - Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
 - Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
-- Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "Brand X General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
+- Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "each brand General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
 - Franchise Network Manager: same pattern, Account Read Only across brands, if decision 5 keeps franchisees internal-only.
 
 ### New open questions
@@ -80,7 +80,10 @@ How access comes back:
 - O1. Records owned by an admin or a queue sit outside every brand. They need an owner from a brand before the switch, or they become visible only to admins and the group roles.
 
 ### Tests to run before and after the switch (with 2 test users on the free licences)
-- T1. A Brand A Sales Rep can see own accounts and cannot see a Brand B account.
-- T2. A Brand A General Manager sees all Brand A pipeline.
-- T3. A Contact Centre Agent can edit a Brand B case and read, not edit, its account.
+- T1. A Harbourline Sales Rep can see own accounts and cannot see a Voltway account.
+- T2. A Harbourline General Manager sees all Harbourline pipeline.
+- T3. A Contact Centre Agent can edit a Voltway case and read, not edit, its account.
 - T4. The CEO sees all three brands.
+
+### Decision 1: brand names (decided 18/12/2026)
+Fictional names for the simulation: Harbourline Plumbing (plumbing and hot water), Voltway Electrical (electrical and solar), Southerly Air (heating and cooling). Role labels use the short names Harbourline, Voltway and Southerly Air.
