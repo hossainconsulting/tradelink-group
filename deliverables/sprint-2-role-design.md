@@ -9,7 +9,7 @@ Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md),
 - Sharing defaults are wide open: Account, Opportunity and Case are Public Read/Write. While that stays, the role tree changes forecasting and reporting, not who can see records.
 
 ## Assumptions (to confirm)
-- A1. The three brands are run as separate businesses with their own sales and service teams. Names are placeholders: Harbourline, Voltway, Southerly Air.
+- A1. The three brands are run as separate businesses with their own sales and service teams. Names set in decision 1: Harbourline, Voltway, Southerly Air.
 - A2. One shared contact centre answers calls for all three brands.
 - A3. Finance and operations are group functions.
 - A4. Franchisee staff are not internal users in this sprint. If they need access later, that is an Experience Cloud partner design, not more internal roles.
