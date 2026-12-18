@@ -1,6 +1,6 @@
-# Sprint 2: role hierarchy design (draft v0.1)
+# Sprint 2: role hierarchy design (draft v0.2)
 
-Status: Draft v0.1, 18/12/2026. Not approved. Nothing in the org has changed.
+Status: Draft v0.2, 18/12/2026. Decision 2 made (brands kept separate). Not approved for build. Nothing in the org has changed.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -54,3 +54,33 @@ Why this shape:
 
 ## Out of scope
 Profiles and permission sets (separate Sprint 2 design), territory management, Experience Cloud.
+
+## v0.2 changes (18/12/2026)
+
+### Decision 2: brands kept separate (decided 18/12/2026)
+Staff in one brand must not see another brand's customers, pipeline or cases.
+
+### Sharing model this needs (proposed)
+| Object | Today | Proposed internal default |
+|---|---|---|
+| Account (and Contract) | Public Read/Write | Private |
+| Contact | Controlled by Parent | Controlled by Parent (no change) |
+| Opportunity | Public Read/Write | Private |
+| Case | Public Read/Write/Transfer | Private |
+| Lead | Public Read/Write/Transfer | Open question L1 |
+
+How access comes back:
+- Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
+- Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
+- Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "Brand X General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
+- Franchise Network Manager: same pattern, Account Read Only across brands, if decision 5 keeps franchisees internal-only.
+
+### New open questions
+- L1. Leads: are leads brand-specific from the start, or triaged by the contact centre first? If brand-specific, Lead moves to Private with the same rules.
+- O1. Records owned by an admin or a queue sit outside every brand. They need an owner from a brand before the switch, or they become visible only to admins and the group roles.
+
+### Tests to run before and after the switch (with 2 test users on the free licences)
+- T1. A Brand A Sales Rep can see own accounts and cannot see a Brand B account.
+- T2. A Brand A General Manager sees all Brand A pipeline.
+- T3. A Contact Centre Agent can edit a Brand B case and read, not edit, its account.
+- T4. The CEO sees all three brands.
