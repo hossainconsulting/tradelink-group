@@ -1,6 +1,6 @@
-# Sprint 2: role hierarchy design (draft v0.2)
+# Sprint 2: role hierarchy design (v0.3)
 
-Status: Draft v0.2, 18/12/2026. Decisions 1 and 2 made (brand names; brands kept separate). Not approved for build. Nothing in the org has changed.
+Status: v0.3, 24/12/2026. Decisions settled. The 21 new roles are deployed (39 roles in the org); sharing defaults are unchanged.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -38,12 +38,12 @@ Why this shape:
 - The contact centre sits under the COO, outside the brands. Because it serves all three, it needs a sharing rule rather than a place in any brand's branch.
 - Four levels only. Each extra level adds sharing recalculation cost and makes access harder to reason about.
 
-## Decisions needed before any build
-1. Brand names, to replace Harbourline/B/C.
-2. Brand separation: should Harbourline staff be blocked from Voltway customers? If yes, Account, Opportunity and Case defaults move from Public Read/Write to Private, plus sharing rules. That is the larger half of the security reset and needs its own access tests.
-3. Contact centre access: read only, or read/write on Cases across all brands?
-4. The 18 sample roles: delete them (none are in use), or keep them until the new tree is tested?
-5. Franchisee access: confirm it stays out of Sprint 2.
+## Decisions (settled)
+1. Brand names: Harbourline Plumbing, Voltway Electrical, Southerly Air (fictional, 18/12/2026).
+2. Brand separation: brands are kept separate. Account, Opportunity and Case defaults move to Private, with sharing rules, as its own step with before/after access tests (build order step 3). Not changed yet.
+3. Contact centre access: read/write on Cases across all three brands, read-only on Accounts, given through sharing rules in the step 3 work (24/12/2026).
+4. Sample roles: keep the 18 sample roles until the new tree is tested, then delete each once a query shows 0 users (24/12/2026).
+5. Franchisee access: out of Sprint 2 (24/12/2026).
 
 ## Build order once approved
 1. Create the new roles in a changeset-sized batch; check with a UserRole query against this tree.
