@@ -1,6 +1,6 @@
-# Sprint 2: role hierarchy design (v0.3)
+# Sprint 2: role hierarchy design (v0.4)
 
-Status: v0.3, 24/12/2026. Decisions settled. The 21 new roles are deployed (39 roles in the org); sharing defaults are unchanged.
+Status: v0.4, 28/12/2026. The 21 new roles are deployed. Account, Opportunity and Case defaults are Private, with contact centre sharing rules; access tests pass 10 of 10 ([evidence](../evidence/2026-12-28/private-defaults/README.md)).
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -40,7 +40,7 @@ Why this shape:
 
 ## Decisions (settled)
 1. Brand names: Harbourline Plumbing, Voltway Electrical, Southerly Air (fictional, 18/12/2026).
-2. Brand separation: brands are kept separate. Account, Opportunity and Case defaults move to Private, with sharing rules, as its own step with before/after access tests (build order step 3). Not changed yet.
+2. Brand separation: brands are kept separate. Account, Opportunity and Case defaults move to Private, with sharing rules, as its own step with before/after access tests (build order step 3). Done 28/12/2026.
 3. Contact centre access: read/write on Cases across all three brands, read-only on Accounts, given through sharing rules in the step 3 work (24/12/2026).
 4. Sample roles: keep the 18 sample roles until the new tree is tested, then delete each once a query shows 0 users (24/12/2026).
 5. Franchisee access: out of Sprint 2 (24/12/2026).
@@ -73,11 +73,11 @@ How access comes back:
 - Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
 - Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
 - Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "each brand General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
-- Franchise Network Manager: same pattern, Account Read Only across brands, if decision 5 keeps franchisees internal-only.
+- Franchise Network Manager: not built in step 3, so this role sees no brand records yet. Proposed: same pattern, Account Read Only across brands.
 
 ### New open questions
-- L1. Leads: are leads brand-specific from the start, or triaged by the contact centre first? If brand-specific, Lead moves to Private with the same rules.
-- O1. Records owned by an admin or a queue sit outside every brand. They need an owner from a brand before the switch, or they become visible only to admins and the group roles.
+- L1 (still open, Lead unchanged at Public Read/Write/Transfer). Leads: are leads brand-specific from the start, or triaged by the contact centre first? If brand-specific, Lead moves to Private with the same rules.
+- O1 (existing sample records stay with the admin for now). Records owned by an admin or a queue sit outside every brand. They need an owner from a brand before the switch, or they become visible only to admins and the group roles.
 
 ### Tests to run before and after the switch (with 2 test users on the free licences)
 - T1. A Harbourline Sales Rep can see own accounts and cannot see a Voltway account.
