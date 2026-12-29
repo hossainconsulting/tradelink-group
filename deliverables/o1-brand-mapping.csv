@@ -1,0 +1,36 @@
+Object,Name,Brand,TargetRole,Action
+Account,Pyramid Construction Inc.,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Account,Express Logistics and Transport,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Account,Dickenson plc,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Account,sForce,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Account,Edge Communications,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Account,United Oil & Gas Corp.,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Account,"United Oil & Gas, UK",Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Account,"United Oil & Gas, Singapore",Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Account,Grand Hotels & Resorts Ltd,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Account,University of Arizona,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Account,Burlington Textiles Corp of America,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Account,GenePoint,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Account,Sample Account for Entitlements,System (Automated Process),,Keep unchanged
+Lead,Pyramid Construction Inc.,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Dickenson plc,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Emerson Transport,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,International Shipping Co.,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Highland Manufacturing Ltd.,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Ace Iron and Steel Inc.,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Zenith Industrial Partners,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Jackson Controls,Harbourline Plumbing,Harbourline_General_Manager,Reassign when active brand user exists
+Lead,Delphi Chemicals,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,Western Telecommunications Corp.,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,TNR Corp.,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,Cadinal Inc.,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,Hendrickson Trading,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,American Banking Corp.,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,Abbott Insurance,Voltway Electrical,Voltway_General_Manager,Reassign when active brand user exists
+Lead,Burlington Textiles Corp of America,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Aethna Home Products,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Pacific Retail Group,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Blues Entertainment Corp.,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Greenwich Media,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Farmers Coop. of Florida,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists
+Lead,Metropolitan Health Services,Southerly Air,Southerly_Air_General_Manager,Reassign when active brand user exists

@@ -1,6 +1,6 @@
-# Sprint 2: role hierarchy design (v0.4)
+# Sprint 2: role hierarchy design (v0.5)
 
-Status: v0.4, 28/12/2026. The 21 new roles are deployed. Account, Opportunity and Case defaults are Private, with contact centre sharing rules; access tests pass 10 of 10 ([evidence](../evidence/2026-12-28/private-defaults/README.md)).
+Status: v0.5, 29/12/2026. The 21 new roles are deployed; Account, Opportunity, Case and Lead defaults are **Private**; 6 contact-centre Account/Case rules, 3 contact-centre Lead rules, and 3 Franchise Network Manager Account Read Only rules are **deployed** and verified (**10/10** step 3, **13/13** step 4 — [step 3 evidence](../evidence/2026-12-28/private-defaults/README.md), [step 4 evidence](../evidence/2026-12-29/sprint-2-step-4-prep/README.md)). O1 mapping is approved in [`o1-brand-mapping.csv`](o1-brand-mapping.csv). Pending: deletion of the 18 empty sample roles and O1 reassignment once active brand users exist.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -67,17 +67,19 @@ Staff in one brand must not see another brand's customers, pipeline or cases.
 | Contact | Controlled by Parent | Controlled by Parent (no change) |
 | Opportunity | Public Read/Write | Private |
 | Case | Public Read/Write/Transfer | Private |
-| Lead | Public Read/Write/Transfer | Open question L1 |
+| Lead | Public Read/Write/Transfer | Private (deployed & tested 13/13, 29/12/2026) |
 
 How access comes back:
 - Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
 - Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
 - Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "each brand General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
-- Franchise Network Manager: not built in step 3, so this role sees no brand records yet. Proposed: same pattern, Account Read Only across brands.
+- Franchise Network Manager: Account Read Only across all three brands via owner-based sharing rules (deployed & tested 13/13, 29/12/2026).
 
-### New open questions
-- L1 (still open, Lead unchanged at Public Read/Write/Transfer). Leads: are leads brand-specific from the start, or triaged by the contact centre first? If brand-specific, Lead moves to Private with the same rules.
-- O1 (existing sample records stay with the admin for now). Records owned by an admin or a queue sit outside every brand. They need an owner from a brand before the switch, or they become visible only to admins and the group roles.
+### Decisions from 29/12/2026
+- **L1 (Lead sharing, deployed):** Private internal and external defaults, plus 3 owner-based sharing rules giving Contact Centre Manager and subordinates Edit access on Leads owned by each brand General Manager and subordinates.
+- **Franchise Network Manager (deployed):** 3 owner-based Account sharing rules giving `Franchise_Network_Manager` Read Only access across all three brands (`caseAccessLevel`, `contactAccessLevel`, `opportunityAccessLevel` = `None`).
+- **O1 (existing sample records, mapping approved 29/12/2026):** 12 DE sample Accounts (`4/4/4`) and 22 DE sample Leads (`8/7/7`) mapped in [`o1-brand-mapping.csv`](o1-brand-mapping.csv). `Sample Account for Entitlements` stays with `Automated Process`. Actual reassignment waits until active brand-role users exist (currently only the 2 admin users and 2 inactive test users exist).
+- **Role cleanup check (29/12/2026):** 39 roles in org (`18` sample + `21` new). Only 2 roles have users assigned — both **inactive** Step 3 test users (`Group_CEO`, `Southerly_Air_Sales_Rep`) — confirming **0 users (active or inactive) in all 18 sample roles**.
 
 ### Tests to run before and after the switch (with 2 test users on the free licences)
 - T1. A Harbourline Sales Rep can see own accounts and cannot see a Voltway account.
