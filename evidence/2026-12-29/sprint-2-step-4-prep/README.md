@@ -26,9 +26,10 @@ Combined dry-run (`0Afbm00000teCKYCA2`) failed 9/12 because `Lead` OWD cannot mo
   - `Southerly_Air_Sales_Rep` (`IsActive = false`)
 - All **18 sample roles** have **`0` users** (active or inactive).
 
-## Sample-record inventory (O1, 29/12/2026)
-- **Accounts (`13`):** 12 standard Developer Edition sample accounts owned by `OrgFarm EPIC`, plus 1 system-owned record (`Sample Account for Entitlements`, owned by `Automated Process` — keep unchanged).
-- **Leads (`22`):** 22 standard Developer Edition sample leads owned by `OrgFarm EPIC`.
+## Sample-record inventory & approved mapping (O1, 29/12/2026)
+- **Accounts (`13`):** 12 standard Developer Edition sample accounts owned by `OrgFarm EPIC` (approved 4 Harbourline / 4 Voltway / 4 Southerly Air), plus 1 system-owned record (`Sample Account for Entitlements`, owned by `Automated Process` — keep unchanged).
+- **Leads (`22`):** 22 standard Developer Edition sample leads owned by `OrgFarm EPIC` (approved 8 Harbourline / 7 Voltway / 7 Southerly Air).
+- Full approved mapping: [`deliverables/o1-brand-mapping.csv`](../../../deliverables/o1-brand-mapping.csv). Reassignment waits until active brand-role users exist (no active brand users today; only 2 free Salesforce licences).
 - Record IDs, usernames, org IDs and Setup URLs are intentionally omitted from this public repo.
 
 ## Access tests & remaining steps

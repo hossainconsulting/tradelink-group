@@ -78,7 +78,7 @@ How access comes back:
 ### Decisions from 29/12/2026
 - **L1 (Lead sharing, deployed):** Private internal and external defaults, plus 3 owner-based sharing rules giving Contact Centre Manager and subordinates Edit access on Leads owned by each brand General Manager and subordinates.
 - **Franchise Network Manager (deployed):** 3 owner-based Account sharing rules giving `Franchise_Network_Manager` Read Only access across all three brands (`caseAccessLevel`, `contactAccessLevel`, `opportunityAccessLevel` = `None`).
-- **O1 (existing sample records, inventory captured):** 12 DE sample Accounts and 22 DE sample Leads owned by `OrgFarm EPIC` (`Sample Account for Entitlements` stays with `Automated Process`). Brand mapping awaits CEO approval before reassignment.
+- **O1 (existing sample records, mapping approved 29/12/2026):** 12 DE sample Accounts (`4/4/4`) and 22 DE sample Leads (`8/7/7`) mapped in [`o1-brand-mapping.csv`](o1-brand-mapping.csv). `Sample Account for Entitlements` stays with `Automated Process`. Actual reassignment waits until active brand-role users exist (currently only the 2 admin users and 2 inactive test users exist).
 - **Role cleanup check (29/12/2026):** 39 roles in org (`18` sample + `21` new). Only 2 roles have users assigned — both **inactive** Step 3 test users (`Group_CEO`, `Southerly_Air_Sales_Rep`) — confirming **0 users (active or inactive) in all 18 sample roles**.
 
 ### Tests to run before and after the switch (with 2 test users on the free licences)
