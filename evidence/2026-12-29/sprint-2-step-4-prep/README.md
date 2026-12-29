@@ -33,5 +33,7 @@ Combined dry-run (`0Afbm00000teCKYCA2`) failed 9/12 because `Lead` OWD cannot mo
 - Record IDs, usernames, org IDs and Setup URLs are intentionally omitted from this public repo.
 
 ## Access tests & remaining steps
-- Extended test runner prepared: `scripts/sprint-2/step4_access_tests.py` (13 scenarios covering `Lead` Private/brand/contact-centre/CEO access and `Franchise_Network_Manager` Account Read Only across all 3 brands). **Not yet executed.**
-- Sample-role deletion (18 roles) and O1 sample-record reassignment are **not** executed yet.
+- **Executed (29/12/2026):** `scripts/sprint-2/step4_access_tests.py` passed **13 of 13** scenarios (Lead Private/brand/contact-centre/CEO + `Franchise_Network_Manager` Account Read Only across all 3 brands). See [`access-tests-after.md`](access-tests-after.md).
+- **Cleanup verified:** `0 test records left, test users inactive`.
+- **Remaining:** Delete the 18 empty sample roles (separate approved step) and reassign O1 records once active brand-role users exist.
+- **Limit:** Access was read from `UserRecordAccess`; nobody logged in interactively as the test users.

@@ -1,6 +1,6 @@
 # Sprint 2: role hierarchy design (v0.5)
 
-Status: v0.5, 29/12/2026. The 21 new roles are deployed; Account, Opportunity, Case and Lead defaults are **Private**; 6 contact-centre Account/Case rules, 3 contact-centre Lead rules, and 3 Franchise Network Manager Account Read Only rules are **deployed** ([step 3 evidence](../evidence/2026-12-28/private-defaults/README.md), [step 4 evidence](../evidence/2026-12-29/sprint-2-step-4-prep/README.md)). Step 4 access tests (`scripts/sprint-2/step4_access_tests.py`), O1 record mapping, and 18 sample-role deletions remain pending.
+Status: v0.5, 29/12/2026. The 21 new roles are deployed; Account, Opportunity, Case and Lead defaults are **Private**; 6 contact-centre Account/Case rules, 3 contact-centre Lead rules, and 3 Franchise Network Manager Account Read Only rules are **deployed** and verified (**10/10** step 3, **13/13** step 4 — [step 3 evidence](../evidence/2026-12-28/private-defaults/README.md), [step 4 evidence](../evidence/2026-12-29/sprint-2-step-4-prep/README.md)). O1 mapping is approved in [`o1-brand-mapping.csv`](o1-brand-mapping.csv). Pending: deletion of the 18 empty sample roles and O1 reassignment once active brand users exist.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -67,13 +67,13 @@ Staff in one brand must not see another brand's customers, pipeline or cases.
 | Contact | Controlled by Parent | Controlled by Parent (no change) |
 | Opportunity | Public Read/Write | Private |
 | Case | Public Read/Write/Transfer | Private |
-| Lead | Public Read/Write/Transfer | Private (deployed 29/12/2026; access tests pending) |
+| Lead | Public Read/Write/Transfer | Private (deployed & tested 13/13, 29/12/2026) |
 
 How access comes back:
 - Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
 - Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
 - Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "each brand General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
-- Franchise Network Manager: Account Read Only across all three brands via owner-based sharing rules (deployed 29/12/2026; access tests pending).
+- Franchise Network Manager: Account Read Only across all three brands via owner-based sharing rules (deployed & tested 13/13, 29/12/2026).
 
 ### Decisions from 29/12/2026
 - **L1 (Lead sharing, deployed):** Private internal and external defaults, plus 3 owner-based sharing rules giving Contact Centre Manager and subordinates Edit access on Leads owned by each brand General Manager and subordinates.
