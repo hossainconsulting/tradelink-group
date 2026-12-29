@@ -1,6 +1,6 @@
 # Sprint 2: role hierarchy design (v0.5)
 
-Status: v0.5, 29/12/2026 (draft PR — not deployed yet). Decisions for Lead sharing (`L1`), Franchise Network Manager Account Read Only, and sample-record brand mapping (`O1`) recorded on 29/12/2026. The 21 new roles are deployed; Account, Opportunity and Case defaults are Private with 6 contact-centre sharing rules (10/10 access tests passed, [evidence](../evidence/2026-12-28/private-defaults/README.md)).
+Status: v0.5, 29/12/2026. The 21 new roles are deployed; Account, Opportunity, Case and Lead defaults are **Private**; 6 contact-centre Account/Case rules, 3 contact-centre Lead rules, and 3 Franchise Network Manager Account Read Only rules are **deployed** ([step 3 evidence](../evidence/2026-12-28/private-defaults/README.md), [step 4 evidence](../evidence/2026-12-29/sprint-2-step-4-prep/README.md)). Step 4 access tests (`scripts/sprint-2/step4_access_tests.py`), O1 record mapping, and 18 sample-role deletions remain pending.
 Inputs: [6 Dec setup baseline](../evidence/2026-12-06/setup-baseline/README.md), [18 Dec role assignments](../evidence/2026-12-18/role-assignments/README.md), README brief (national home-services franchise network, 450 staff, three brands, six years of organic growth).
 
 ## Starting point
@@ -67,19 +67,19 @@ Staff in one brand must not see another brand's customers, pipeline or cases.
 | Contact | Controlled by Parent | Controlled by Parent (no change) |
 | Opportunity | Public Read/Write | Private |
 | Case | Public Read/Write/Transfer | Private |
-| Lead | Public Read/Write/Transfer | Private (decided 29/12/2026; metadata prepared, not deployed yet) |
+| Lead | Public Read/Write/Transfer | Private (deployed 29/12/2026; access tests pending) |
 
 How access comes back:
 - Inside a brand: the role hierarchy. Each General Manager and manager sees records owned by people below them. Grant Access Using Hierarchies stays on.
 - Group roles: CEO, CFO and COO sit above every brand, so they see all brands through the hierarchy.
 - Contact centre (proposed, decision 3 still open): owner-based sharing rules, one per brand. Records owned by "each brand General Manager and subordinates" are shared with "Contact Centre Manager and subordinates": Case Read/Write, Account Read Only.
-- Franchise Network Manager: Account Read Only across all three brands via owner-based sharing rules (decided 29/12/2026; metadata prepared in `Account.sharingRules-meta.xml`, not deployed yet).
+- Franchise Network Manager: Account Read Only across all three brands via owner-based sharing rules (deployed 29/12/2026; access tests pending).
 
-### Decisions from 29/12/2026 (not yet deployed)
-- **L1 (Lead sharing):** Private internal and external defaults, plus 3 owner-based sharing rules giving Contact Centre Manager and subordinates Edit access on Leads owned by each brand General Manager and subordinates.
-- **Franchise Network Manager:** 3 owner-based Account sharing rules giving `Franchise_Network_Manager` Read Only access across all three brands (`caseAccessLevel`, `contactAccessLevel`, `opportunityAccessLevel` = `None`).
-- **O1 (existing sample records):** Map the 22 Leads and 12 Accounts currently owned by `OrgFarm EPIC` (plus confirm handling of the 1 `Automated Process` Account) to the three brands. First step is a read-only export/review of record names and industries; no reassignment runs until Hemayet approves the mapping.
-- **Role cleanup check (29/12/2026):** 39 roles in org (`18` sample + `21` new). Only 2 roles currently have users assigned: `Group_CEO` (`1`) and `Southerly_Air_Sales_Rep` (`1`) — confirming **0 users in all 18 sample roles**. Note: `Southerly_Air_Sales_Rep` is likely held by one of the two active admin/test users — verify who holds those two roles before cleanup.
+### Decisions from 29/12/2026
+- **L1 (Lead sharing, deployed):** Private internal and external defaults, plus 3 owner-based sharing rules giving Contact Centre Manager and subordinates Edit access on Leads owned by each brand General Manager and subordinates.
+- **Franchise Network Manager (deployed):** 3 owner-based Account sharing rules giving `Franchise_Network_Manager` Read Only access across all three brands (`caseAccessLevel`, `contactAccessLevel`, `opportunityAccessLevel` = `None`).
+- **O1 (existing sample records, inventory captured):** 12 DE sample Accounts and 22 DE sample Leads owned by `OrgFarm EPIC` (`Sample Account for Entitlements` stays with `Automated Process`). Brand mapping awaits CEO approval before reassignment.
+- **Role cleanup check (29/12/2026):** 39 roles in org (`18` sample + `21` new). Only 2 roles have users assigned — both **inactive** Step 3 test users (`Group_CEO`, `Southerly_Air_Sales_Rep`) — confirming **0 users (active or inactive) in all 18 sample roles**.
 
 ### Tests to run before and after the switch (with 2 test users on the free licences)
 - T1. A Harbourline Sales Rep can see own accounts and cannot see a Voltway account.
